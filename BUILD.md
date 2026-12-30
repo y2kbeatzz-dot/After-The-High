@@ -17,3 +17,7 @@ The offline cache includes only public static files. Music embeds, outbound reso
 - Check menu, dock, search, chapter picker, reader, help links and focus at 320, 390, 768 and 1366 pixels.
 - Add a tracker and a journal entry with synthetic data. Export, lock, reload offline and reject a wrong passphrase. Unlock, clear, restore the file, check calendar marks and download the PNG.
 - Verify reduced motion, hidden dock, custom accent, keyboard navigation and appearance reset.
+
+## 3.0 guide
+
+The 17 original scene articles remain in index.html. The scroll guide pins the stage while document scroll selects the active chapter. The chapter picker and skip link work without requiring visitors to scroll through every scene. Reduced motion uses the manual chapter presentation. Recovery data storage keys and encrypted backup format are unchanged. Aurora, DotGrid, SplitText, ScrollReveal, CountUp, StarBorder, ShinyText and StaggeredMenu are adapted React Bits components.
