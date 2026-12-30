@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "After The High",
+  "short_name": "After The High",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#0b0a0e",
+  "background_color": "#0b0a0e",
+  "icons": [
+    {
+      "src": "ath-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My recovery",
+      "url": "./#progress"
+    },
+    {
+      "name": "Find support",
+      "url": "./#help"
+    }
+  ]
+}
