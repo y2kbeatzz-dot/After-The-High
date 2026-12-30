@@ -9,18 +9,143 @@
 <meta name="author" content="Crystal">
 <link rel="icon" href="favicon.svg">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050505;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}nav{position:fixed;z-index:100;top:0;left:0;right:0;padding:16px 4vw;display:flex;justify-content:space-between;gap:16px;font-weight:900;font-size:12px;letter-spacing:.08em;background:linear-gradient(#050505ee,#050505aa 65%,transparent)}.navlinks{display:flex;gap:12px;align-items:center}.menu{display:none}.hero{height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle,#351019,#080607 58%)}h1{font-size:clamp(70px,15vw,220px);line-height:.72;letter-spacing:-.08em;text-align:center;margin:0}.outline{-webkit-text-stroke:1px #fff;color:transparent;display:block}.pill{position:absolute;width:120px;height:48px;border-radius:99px;background:linear-gradient(90deg,#eee 50%,#ef3d59 50%);box-shadow:0 25px 60px #000;animation:float 6s ease-in-out infinite}.p1{left:9%;top:30%;rotate:-25deg}.p2{right:10%;bottom:25%;rotate:25deg;scale:.75}@keyframes float{50%{translate:0 -25px;rotate:12deg}}.hint{position:absolute;bottom:7%;color:#aaa;letter-spacing:.25em;font-size:11px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050505;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}nav{position:fixed;z-index:100;top:0;left:0;right:0;padding:16px 4vw;display:flex;justify-content:space-between;gap:16px;font-weight:900;font-size:12px;letter-spacing:.08em;background:linear-gradient(#050505ee,#050505aa 65%,transparent)}.navlinks{display:flex;gap:12px;align-items:center}.menu{display:none}.hero{height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle,#351019,#080607 58%)}h1{font-size:clamp(70px,15vw,220px);line-height:.72;letter-spacing:-.08em;text-align:center;margin:0}.outline{-webkit-text-stroke:1px #fff;color:transparent;display:block}.hint{position:absolute;bottom:7%;color:#aaa;letter-spacing:.25em;font-size:11px}
 .story{height:1700vh;position:relative}.stage{height:100vh;position:sticky;top:0;overflow:hidden;perspective:1200px;background:radial-gradient(circle,var(--c,#7d1d2b),#090909 58%)}.scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);align-items:center;gap:6vw;padding:11vh 7vw 7vh;opacity:0;pointer-events:none}.copy{max-width:760px;z-index:5}.copy h2{font-size:clamp(50px,8.5vw,128px);line-height:.82;letter-spacing:-.07em;margin:0;text-transform:uppercase}.copy p{max-width:650px;margin:28px 0 0;color:#d2d2d2;line-height:1.65;font-size:clamp(15px,1.3vw,18px)}.visual-rail{display:grid;place-items:center;min-height:55vh}.obj{position:relative;opacity:0;filter:drop-shadow(0 28px 35px #0009)}.round{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#8bc1ff,#315fa8);display:grid;place-items:center;font-size:34px;font-weight:1000}.powder{width:260px;height:160px;border-radius:20px;background:#161616}.powder:after{content:"";position:absolute;width:130px;height:55px;border-radius:50%;background:#eee;left:55px;top:60px}.crystal{width:100px;height:190px;background:linear-gradient(130deg,#dff8ff,#64b9e6,#fff);clip-path:polygon(50% 0,100% 25%,80% 100%,20% 100%,0 25%)}.cap{width:220px;height:85px;border-radius:99px;background:linear-gradient(90deg,#eee 50%,#a62d49 50%)}.cup{width:180px;height:240px;border:4px solid #ddd;border-radius:20px 20px 40px 40px;background:linear-gradient(transparent 30%,#70228f 31%,#39064d)}.bar{width:270px;height:85px;border-radius:15px;background:repeating-linear-gradient(90deg,#eee 0 65px,#aaa 66px 69px)}.pink{width:150px;height:150px;border-radius:35px;background:#e83f8a;display:grid;place-items:center;font-size:60px}.vial{width:110px;height:210px;border:4px solid #dcecff;border-radius:18px;background:#78c8ff55}.bottle{width:120px;height:250px;border-radius:20px;background:linear-gradient(90deg,#633813,#bb7730,#633813)}.spray{width:135px;height:230px;border-radius:25px;background:#eee;color:#111;display:grid;place-items:center;font-weight:1000;padding:18px;text-align:center}.pulse{width:220px;height:90px;border:2px solid #ff5d6c;border-radius:18px;display:grid;place-items:center;font-weight:900;letter-spacing:.15em}.mix{width:180px;height:180px;border-radius:50%;border:18px double #f05;display:grid;place-items:center;font-size:38px;font-weight:1000}.weed{font-size:170px;color:#7bdc8e}.vape{width:210px;height:70px;border-radius:22px;background:linear-gradient(90deg,#1d1d1d,#50545a 65%,#111);position:relative}.vape:before{content:"";position:absolute;width:48px;height:18px;border-radius:10px;background:#777;right:-18px;top:26px}.pouch{width:180px;height:105px;border-radius:999px;background:#7fcfc5;display:grid;place-items:center;color:#082b29;font-weight:1000;font-size:24px;box-shadow:0 20px 40px #0008}
 .block{padding:11vh 6vw}.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:1000;color:#ff7888;margin-bottom:22px}.bigtitle{font-size:clamp(54px,9vw,128px);letter-spacing:-.06em;line-height:.85;margin:0 0 40px}.intro{max-width:900px;color:#ccc;line-height:1.75;font-size:clamp(17px,1.6vw,21px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{border:1px solid #ffffff1d;background:#0b0b0b;padding:24px;min-height:200px}.card small{display:block;color:#ff7888;font-size:10px;font-weight:1000;letter-spacing:.14em;margin-bottom:10px}.card h3{margin:0 0 10px;font-size:24px}.card p{margin:0;color:#aaa;line-height:1.6}.recovery{background:linear-gradient(180deg,#090909,#250b13 50%,#090909)}.sobriety-row{height:110px;max-width:520px;border-radius:20px;background:linear-gradient(90deg,#713190,#9c3a76);display:flex;align-items:center;padding:0 32px;font-size:clamp(42px,7vw,76px);font-style:italic;font-weight:1000;margin-bottom:30px}.recovery-wrap,.why-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:6vw}.recovery-copy p,.why-wrap p{font-size:clamp(17px,1.7vw,22px);line-height:1.75;color:#d7d7d7}.quote{border:1px solid #ffffff22;background:#0d0d0d;padding:28px;align-self:start;position:sticky;top:100px}.quote small{color:#ff7888;font-weight:900;letter-spacing:.15em}.quote strong{display:block;font-size:clamp(30px,4vw,58px);line-height:.98;margin-top:14px}.song{border:1px solid #ffffff20;border-radius:22px;overflow:hidden;background:#0c0c0c;margin-top:30px}.songcopy{padding:22px}.songcopy small{color:#ff7888;font-weight:900;letter-spacing:.15em}.songcopy h3{font-size:32px;margin:8px 0}.song iframe,.track iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}.why{background:#0b0709}.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.track{border:1px solid #ffffff20;background:#0c0c0c;border-radius:20px;overflow:hidden}.track h3{padding:18px;margin:0}.track small{display:block;padding:18px 18px 0;color:#ff7888;font-weight:900;letter-spacing:.14em}.catalog{background:#090909}.memorial .person{display:grid;grid-template-columns:1fr 1fr 2fr;gap:20px;border-top:1px solid #ffffff25;padding:22px 0}.vaping{background:linear-gradient(180deg,#090909,#0d1118 55%,#090909)}
 .quit-tools{background:linear-gradient(180deg,#071014,#0d1d23 55%,#08090a);border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18}.quit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}.quit-card{border:1px solid #ffffff1d;background:#0a1115;padding:24px;min-height:235px}.quit-card small{display:block;color:#78d9e9;font-size:10px;letter-spacing:.15em;font-weight:1000;margin-bottom:10px}.quit-card b{display:block;font-size:22px;margin:12px 0}.quit-card p{margin:0;color:#aab5ba;line-height:1.6}.qvisual{height:88px;display:flex;align-items:center}.patch{width:74px;height:74px;border-radius:14px;background:linear-gradient(145deg,#f4e9d9,#d8c6ae);box-shadow:inset 0 0 0 4px #fff8,0 12px 26px #0005;transform:rotate(-8deg)}.gum{display:flex;gap:7px}.gum i{width:44px;height:25px;border-radius:8px;background:#e8ecef;box-shadow:inset 0 -4px 0 #ccd4d8}.lozenge{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#d8e4e7)}.inhaler{width:44px;height:84px;border-radius:12px;background:#e8eef0;position:relative}.inhaler:after{content:"";position:absolute;left:8px;right:8px;top:12px;height:34px;border-radius:8px;background:#8dd2df}.nasal{width:48px;height:76px;border-radius:10px;background:#e8eef0;position:relative}.nasal:before{content:"";position:absolute;width:42px;height:16px;left:2px;top:-10px;border-radius:8px;background:#8bd3df}.quit-note{max-width:900px;margin-top:30px;padding:20px;border-left:3px solid #78d9e9;background:#0a1215;color:#aeb9bd;line-height:1.65}.help{background:#eee;color:#111}.help .card{background:#fff;color:#111;border-color:#0002}.help .card p{color:#444}.help a.button{display:inline-flex;margin-top:14px;padding:10px 12px;border-radius:999px;background:#111;color:#fff;font-weight:900;font-size:12px}.programs{background:#080808}.faq{background:#0a0a0a}.faq details{border:1px solid #ffffff1a;background:#0d0d0d;border-radius:16px;padding:18px;margin-bottom:10px}.faq summary{font-weight:900;cursor:pointer}.faq p{color:#bbb;line-height:1.6}.extension{background:#08070d}.share{background:radial-gradient(circle at 75% 25%,#3c1320,#070707 55%)}.share-buttons{display:flex;flex-wrap:wrap;gap:10px}.share-buttons a,.share-buttons button{border:1px solid #ffffff25;background:#121212;color:#fff;border-radius:999px;padding:12px 15px;font-weight:900;cursor:pointer}.credit{padding:40px 6vw;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;gap:24px}
 @media(max-width:850px){.scene{grid-template-columns:1fr;align-content:center}.visual-rail{min-height:22vh}.recovery-wrap,.why-wrap{grid-template-columns:1fr}.quote{position:relative;top:auto}.tracks{grid-template-columns:1fr}}
 @media(max-width:760px){nav{padding:12px 14px}.menu{display:block;background:#111;color:#fff;border:1px solid #ffffff25;border-radius:999px;padding:8px 11px}.navlinks{position:fixed;top:0;right:-100%;height:100vh;width:min(82vw,320px);background:#090909f7;flex-direction:column;align-items:stretch;padding:70px 20px;transition:.25s;overflow:auto}.navlinks.open{right:0}.navlinks a{padding:12px;border:1px solid #ffffff15;border-radius:12px;background:#111}.scene{padding:12vh 7vw 6vh}.copy h2{font-size:clamp(46px,14vw,78px)}.obj{scale:.6}.credit{display:grid}}
 </style>
+<style>
+.gradient-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+.gradient-text--border {
+  padding: 0.35em 0.75em;
+  border-radius: 999px;
+}
+
+.gradient-text--border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: var(--gt-border);
+  border-radius: inherit;
+  background-image: var(--gt-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.gradient-text__inner {
+  position: relative;
+  display: inline-block;
+}
+
+.gradient-text__content {
+  display: inline-block;
+  background-image: var(--gt-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--gt-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(0.3em) saturate(1.4);
+  opacity: var(--gt-glow);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero{height:100svh;min-height:480px;background:radial-gradient(ellipse at 50% 45%,#38101e,transparent 65%),#090609}
+.waves{position:absolute;width:100%;height:100%;opacity:.68;pointer-events:none}
+.intro{position:relative;text-align:center}
+.intro p,.hero .hint{font:700 clamp(10px,1vw,12px) system-ui;letter-spacing:.22em;text-transform:uppercase;color:#ffbec3}
+.intro p{margin:0 0 4svh}
+.hero h1{font:1000 min(17vw,22svh)/.9 system-ui;letter-spacing:-.055em}
+#high{display:block;color:#ff7085;white-space:nowrap}
+.gradient-text__content{padding:.08em;margin:-.08em}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:6svh}
+.actions a{font:700 14px system-ui;padding:15px clamp(15px,2vw,28px);border-radius:30px;background:#180f15;border:1px solid #ffffff55}
+.actions a:first-child{background:#fff5ee;color:#170910}
+.actions a:hover{background:#ff98a5;color:#170910}
+.hero .hint{bottom:5%;color:#ddd}
+nav{align-items:center;background:#090609f5}
+.navlinks a:hover,nav a[href="#help"]{color:#ff899b}
+.menu{position:relative;z-index:1}
+@media(min-width:761px) and (max-width:1150px){nav{flex-direction:column;font-size:10px}.navlinks{gap:1vw}}
+@media(max-width:760px){.navlinks:not(.open){visibility:hidden}.waves{width:132%}.hero h1{font-size:min(18vw,19svh)}}
+@media(prefers-reduced-motion:no-preference){.waves{animation:tide 10s ease-in-out infinite alternate}@keyframes tide{to{transform:scale(1.08,1.22)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.navlinks{transition:none}}
+</style>
 </head>
 <body>
-<nav><span>AFTER THE HIGH.</span><button class="menu" id="menuBtn">☰</button><span class="navlinks" id="navLinks"><a href="#my-story">MY STORY</a><a href="#music">MUSIC</a><a href="#all-drugs">ALL DRUGS</a><a href="#vaping">VAPING</a><a href="#quit-tools">QUIT TOOLS</a><a href="#programs">PROGRAMS</a><a href="#help">HELP</a><a href="#faq">FAQ</a><a href="#extension">EXTENSION</a><a href="#share">SHARE</a></span></nav>
-<header class="hero"><div class="pill p1"></div><div class="pill p2"></div><h1>AFTER<span class="outline">THE HIGH</span></h1><div class="hint">SCROLL TO ENTER ↓</div></header>
-<section class="story"><div class="stage">
+<nav><span>AFTER THE HIGH.</span><button class="menu" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false" id="menuBtn">☰</button><span class="navlinks" id="navLinks"><a href="#my-story">MY STORY</a><a href="#music">MUSIC</a><a href="#all-drugs">ALL DRUGS</a><a href="#vaping">VAPING</a><a href="#quit-tools">QUIT TOOLS</a><a href="#programs">PROGRAMS</a><a href="#help">HELP</a><a href="#faq">FAQ</a><a href="#extension">EXTENSION</a><a href="#share">SHARE</a></span></nav>
+<header class="hero">
+<svg class="waves" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rose"><stop stop-color="#ff4269"/><stop offset=".36" stop-color="#ff4560" stop-opacity=".04"/><stop offset=".64" stop-color="#ff4560" stop-opacity=".04"/><stop offset="1" stop-color="#ff967a"/></linearGradient></defs><g stroke="url(#rose)" fill="none" stroke-width=".8"><path d="M-50 120 C180 740 250 180 600 350 S1020 -100 1250 510"/>
+<path d="M-50 131 C180 723 250 186 600 350 S1020 -75 1250 501"/>
+<path d="M-50 142 C180 706 250 192 600 350 S1020 -50 1250 492"/>
+<path d="M-50 153 C180 689 250 198 600 350 S1020 -25 1250 483"/>
+<path d="M-50 164 C180 672 250 204 600 350 S1020 0 1250 474"/>
+<path d="M-50 175 C180 655 250 210 600 350 S1020 25 1250 465"/>
+<path d="M-50 186 C180 638 250 216 600 350 S1020 50 1250 456"/>
+<path d="M-50 197 C180 621 250 222 600 350 S1020 75 1250 447"/>
+<path d="M-50 208 C180 604 250 228 600 350 S1020 100 1250 438"/>
+<path d="M-50 219 C180 587 250 234 600 350 S1020 125 1250 429"/>
+<path d="M-50 230 C180 570 250 240 600 350 S1020 150 1250 420"/>
+<path d="M-50 241 C180 553 250 246 600 350 S1020 175 1250 411"/>
+<path d="M-50 252 C180 536 250 252 600 350 S1020 200 1250 402"/>
+<path d="M-50 263 C180 519 250 258 600 350 S1020 225 1250 393"/>
+<path d="M-50 274 C180 502 250 264 600 350 S1020 250 1250 384"/>
+<path d="M-50 285 C180 485 250 270 600 350 S1020 275 1250 375"/>
+<path d="M-50 296 C180 468 250 276 600 350 S1020 300 1250 366"/>
+<path d="M-50 307 C180 451 250 282 600 350 S1020 325 1250 357"/>
+<path d="M-50 318 C180 434 250 288 600 350 S1020 350 1250 348"/>
+<path d="M-50 329 C180 417 250 294 600 350 S1020 375 1250 339"/>
+<path d="M-50 340 C180 400 250 300 600 350 S1020 400 1250 330"/>
+<path d="M-50 351 C180 383 250 306 600 350 S1020 425 1250 321"/>
+<path d="M-50 362 C180 366 250 312 600 350 S1020 450 1250 312"/>
+<path d="M-50 373 C180 349 250 318 600 350 S1020 475 1250 303"/>
+<path d="M-50 384 C180 332 250 324 600 350 S1020 500 1250 294"/>
+<path d="M-50 395 C180 315 250 330 600 350 S1020 525 1250 285"/>
+<path d="M-50 406 C180 298 250 336 600 350 S1020 550 1250 276"/>
+<path d="M-50 417 C180 281 250 342 600 350 S1020 575 1250 267"/>
+<path d="M-50 428 C180 264 250 348 600 350 S1020 600 1250 258"/>
+<path d="M-50 439 C180 247 250 354 600 350 S1020 625 1250 249"/>
+<path d="M-50 450 C180 230 250 360 600 350 S1020 650 1250 240"/>
+<path d="M-50 461 C180 213 250 366 600 350 S1020 675 1250 231"/>
+<path d="M-50 472 C180 196 250 372 600 350 S1020 700 1250 222"/>
+<path d="M-50 483 C180 179 250 378 600 350 S1020 725 1250 213"/>
+<path d="M-50 494 C180 162 250 384 600 350 S1020 750 1250 204"/>
+<path d="M-50 505 C180 145 250 390 600 350 S1020 775 1250 195"/>
+<path d="M-50 516 C180 128 250 396 600 350 S1020 800 1250 186"/>
+<path d="M-50 527 C180 111 250 402 600 350 S1020 825 1250 177"/></g></svg>
+<div class="intro">
+<p>Drug awareness &amp; recovery</p>
+<h1>AFTER <span id="high">THE HIGH</span></h1>
+<div class="actions"><a href="#help">Find support →</a><a href="#quit-tools">Quit tools →</a></div>
+</div>
+<a class="hint" href="#journey">EXPLORE THE STORY ↓</a>
+</header>
+<section class="story" id="journey"><div class="stage">
 <article class="scene" data-color="#7d1d2b"><div class="copy"><h2>Know what you're facing.</h2><p>Drugs can affect breathing, heart rhythm, temperature, judgment and consciousness. Unknown contents and mixing substances can make outcomes harder to predict.</p></div><div class="visual-rail"></div></article>
 <article class="scene" data-color="#253d75"><div class="copy"><h2>Fentanyl</h2><p>Illicit fentanyl can appear in counterfeit pills and other drugs without someone knowing. Opioid overdose can slow or stop breathing.</p></div><div class="visual-rail"><div class="obj round">M30</div></div></article>
 <article class="scene" data-color="#7c3322"><div class="copy"><h2>Cocaine</h2><p>Cocaine can sharply raise heart rate and blood pressure and contribute to arrhythmias, seizures, stroke or heart attack.</p></div><div class="visual-rail"><div class="obj powder"></div></div></article>
@@ -55,8 +180,226 @@
 <script>
 const story=document.querySelector('.story'),stage=document.querySelector('.stage'),scenes=[...document.querySelectorAll('.scene')];let busy=0;function draw(){const r=story.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,story.offsetHeight-innerHeight))),pos=p*(scenes.length-1),active=Math.max(0,Math.min(scenes.length-1,Math.round(pos)));stage.style.setProperty('--c',scenes[active].dataset.color||'#7d1d2b');scenes.forEach((scene,i)=>{const d=i-pos,a=Math.abs(d);scene.style.opacity=Math.max(0,1-a*1.35);scene.style.visibility=a>1.15?'hidden':'visible';scene.style.transform=`translate3d(0,${d*70}px,0)`;const obj=scene.querySelector('.obj');if(obj){obj.style.opacity=Math.max(0,1-a*1.7);obj.style.transform=`translate3d(${d*55}px,${Math.sin(pos+i)*8}px,${(1-a)*70}px) rotateY(${d*-25}deg) rotateZ(${d*8}deg)`}});busy=0}addEventListener('scroll',()=>{if(!busy){busy=1;requestAnimationFrame(draw)}},{passive:true});draw();
 const soberSince=new Date('2025-04-17T00:52:12-04:00');const y=document.getElementById('yearsSober');function sober(){let years=new Date().getFullYear()-soberSince.getFullYear();const anniversary=new Date(soberSince);anniversary.setFullYear(soberSince.getFullYear()+years);if(anniversary>new Date())years--;if(y)y.textContent=Math.max(0,years)}sober();
-const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');menuBtn?.addEventListener('click',()=>navLinks.classList.toggle('open'));navLinks?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');menuBtn?.addEventListener('click',()=>menuBtn.setAttribute('aria-expanded',navLinks.classList.toggle('open')));navLinks?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
 document.getElementById('copyLink')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);alert('Link copied')}catch{prompt('Copy this link:',location.href)}});
 </script>
 <script src="sobriety.js?v=homepage-quit-tools-20260909-2"></script>
+<!-- React Bits GradientText, adapted from DavidHDev/react-bits
+MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
+
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. **You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.**
+
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<script defer crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script defer crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+if(!window.ReactDOM || !window.React) return;
+"use client";
+(() => {
+  const { useEffect, useRef } = React;
+  const VARIANTS = ["linear", "flow", "conic"];
+  const ANGLES = { horizontal: 90, vertical: 180, diagonal: 135 };
+  const TAU = Math.PI * 2;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  function GradientText({
+    children,
+    colors = ["#5227FF", "#FF9FFC", "#B497CF"],
+    animationSpeed = 8,
+    variant = "linear",
+    angle = 90,
+    direction,
+    scale = 3,
+    yoyo = true,
+    glow = 0,
+    showBorder = false,
+    borderWidth = 1.5,
+    pauseOnHover = false,
+    followPointer = false,
+    className = "",
+    style
+  }) {
+    const rootRef = useRef(null);
+    const settingsRef = useRef(null);
+    const wakeRef = useRef(null);
+    const palette = colors.length > 1 ? colors : [colors[0] ?? "#ffffff", colors[0] ?? "#ffffff"];
+    settingsRef.current = {
+      colors: palette,
+      speed: Math.max(0.2, animationSpeed),
+      variant: VARIANTS.includes(variant) ? variant : "linear",
+      angle: direction ? ANGLES[direction] ?? angle : angle,
+      scale: clamp(scale, 1, 6),
+      yoyo,
+      pauseOnHover,
+      followPointer
+    };
+    useEffect(() => {
+      wakeRef.current?.();
+    });
+    useEffect(() => {
+      const root = rootRef.current;
+      if (!root) return void 0;
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      const state = { time: 0, inside: false, visible: true, x: 0.5, y: 0.5, px: 0.5, py: 0.5, vx: 0, vy: 0, pull: 0 };
+      let raf = 0;
+      let last = 0;
+      let alive = true;
+      const paint = () => {
+        const s = settingsRef.current;
+        const list = s.colors;
+        const cycle = state.time / s.speed;
+        let image;
+        if (s.variant === "flow") {
+          const blobs = list.map((color, i) => {
+            const spin = cycle * TAU;
+            const rate = 0.55 + i * 0.618 % 1 * 0.5;
+            let x = 50 + 44 * Math.sin(spin * rate + i * 2.1);
+            let y = 50 + 40 * Math.sin(spin * (rate * 0.83 + 0.21) + i * 1.3);
+            if (i === 0) {
+              x += (state.px * 100 - x) * state.pull;
+              y += (state.py * 100 - y) * state.pull;
+            }
+            return `radial-gradient(ellipse ${(22 + 12 * s.scale).toFixed(1)}% ${(60 + 30 * s.scale).toFixed(1)}% at ${x.toFixed(2)}% ${y.toFixed(2)}%, ${color} 0%, transparent 100%)`;
+          });
+          image = `${blobs.join(", ")}, linear-gradient(${s.angle}deg, ${list.join(", ")})`;
+        } else if (s.variant === "conic") {
+          const sway = s.yoyo ? Math.sin(cycle * Math.PI) * 50 : cycle * 360;
+          const cx = 50 + (state.px * 100 - 50) * state.pull;
+          const cy = 260 + (state.py * 100 - 260) * state.pull;
+          image = `repeating-conic-gradient(from ${(sway - 30).toFixed(2)}deg at ${cx.toFixed(2)}% ${cy.toFixed(2)}%, ${[...list, list[0]].map((color, i) => `${color} ${(i / list.length * 60 * (3 / s.scale)).toFixed(2)}deg`).join(", ")})`;
+        } else {
+          const loop2 = [...list, list[0]];
+          const period = 100 * s.scale;
+          let offset;
+          if (s.yoyo) {
+            const swing = cycle % 2;
+            const t = swing < 1 ? swing : 2 - swing;
+            offset = (0.5 - Math.cos(Math.PI * t) / 2) * (period - 100);
+          } else {
+            offset = cycle % 1 * period;
+          }
+          offset += (state.px - 0.5) * period * 0.5 * state.pull;
+          const stops = loop2.map((color, i) => `${color} ${(i / (loop2.length - 1) * period - offset).toFixed(2)}%`);
+          image = `repeating-linear-gradient(${s.angle}deg, ${stops.join(", ")})`;
+        }
+        root.style.setProperty("--gt-gradient", image);
+      };
+      const tick = (now) => {
+        raf = 0;
+        if (!alive) return;
+        const s = settingsRef.current;
+        const dt = Math.min(0.05, Math.max(0, (now - last) / 1e3));
+        last = now;
+        const paused = reduce || s.pauseOnHover && state.inside;
+        if (!paused) state.time += dt;
+        const target = s.followPointer && state.inside ? 1 : 0;
+        state.pull += (target - state.pull) * (1 - Math.exp(-dt * 6));
+        const stiffness = 160;
+        state.vx += ((state.x - state.px) * stiffness - state.vx * 2 * Math.sqrt(stiffness)) * dt;
+        state.vy += ((state.y - state.py) * stiffness - state.vy * 2 * Math.sqrt(stiffness)) * dt;
+        state.px += state.vx * dt;
+        state.py += state.vy * dt;
+        paint();
+        const settling = Math.abs(state.pull - target) > 1e-3 || Math.abs(state.vx) + Math.abs(state.vy) > 1e-3;
+        if (!state.visible || paused && !settling) return;
+        raf = requestAnimationFrame(tick);
+      };
+      const wake = () => {
+        if (raf || !alive) return;
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      };
+      wakeRef.current = () => {
+        paint();
+        wake();
+      };
+      const locate = (event) => {
+        const rect = root.getBoundingClientRect();
+        state.x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+        state.y = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+      };
+      const onEnter = (event) => {
+        locate(event);
+        if (!state.inside) {
+          state.px = state.x;
+          state.py = state.y;
+        }
+        state.inside = true;
+        wake();
+      };
+      const onMove = (event) => {
+        locate(event);
+        wake();
+      };
+      const onLeave = () => {
+        state.inside = false;
+        wake();
+      };
+      const observer = new IntersectionObserver((entries) => {
+        state.visible = entries.some((entry) => entry.isIntersecting);
+        if (state.visible) wake();
+      });
+      observer.observe(root);
+      root.addEventListener("pointerenter", onEnter);
+      root.addEventListener("pointermove", onMove);
+      root.addEventListener("pointerleave", onLeave);
+      paint();
+      wake();
+      return () => {
+        alive = false;
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+        root.removeEventListener("pointerenter", onEnter);
+        root.removeEventListener("pointermove", onMove);
+        root.removeEventListener("pointerleave", onLeave);
+        wakeRef.current = null;
+      };
+    }, []);
+    const loop = [...palette, palette[0]];
+    return /* @__PURE__ */ React.createElement(
+      "span",
+      {
+        ref: rootRef,
+        className: `gradient-text${showBorder ? " gradient-text--border" : ""}${className ? ` ${className}` : ""}`,
+        style: {
+          "--gt-gradient": `linear-gradient(${direction ? ANGLES[direction] ?? angle : angle}deg, ${loop.join(", ")})`,
+          "--gt-border": `${borderWidth}px`,
+          "--gt-glow": clamp(glow, 0, 1),
+          ...style
+        }
+      },
+      /* @__PURE__ */ React.createElement("span", { className: "gradient-text__inner" }, /* @__PURE__ */ React.createElement("span", { className: "gradient-text__content" }, children), glow > 0 ? /* @__PURE__ */ React.createElement("span", { className: "gradient-text__glow", "aria-hidden": "true" }, children) : null)
+    );
+  }
+  ReactDOM.createRoot(document.querySelector("#high")).render(/* @__PURE__ */ React.createElement(GradientText, { colors: ["#ff596e", "#ffb28e", "#ff698a", "#ee4675"], animationSpeed: 10, scale: 2 }, "THE HIGH"));
+})();
+
+});
+</script>
 </body></html>
